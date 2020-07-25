@@ -1,4 +1,4 @@
-A diferencia de las versiones anteriores, Actuator viene con la mayoría de los puntos finales deshabilitados.
+A diferencia de las versiones anteriores, Actuator viene con la mayoría de los endpoints deshabilitados.
 Por lo tanto, los únicos dos disponibles por defecto son **/health** y **/info**.
 
 Si quisiéramos habilitarlos a todos, podríamos establecer 
@@ -6,7 +6,7 @@ Si quisiéramos habilitarlos a todos, podríamos establecer
 management.endpoints.web.exposure.include = *
 ```
 
-Alternativamente, podríamos enumerar los puntos finales que deberían estar habilitados.
+Alternativamente, podríamos enumerar los endpoints que deberían estar habilitados.
 Actuator ahora comparte la configuración de seguridad con las reglas normales de seguridad de la aplicación. Por lo tanto, el modelo de seguridad se simplifica dramáticamente.
 Por lo tanto, para ajustar las reglas de seguridad del Actuator, podríamos agregar una entrada para /actuator/** :
 
@@ -21,13 +21,13 @@ public SecurityWebFilterChain securityWebFilterChain(
 }
 ```
 
-Todos los puntos finales del Actuator ahora se colocan bajo la ruta **/actuador**.
+Todos los endpoints del Actuator ahora se colocan bajo la ruta **/actuator**.
 Igual que en la versión anterior, podemos ajustar esta ruta, utilizando la nueva propiedad 
 ```
 management.endpoints.web.base-path=
 ```
 
-Algunos puntos finales disponibles ( la mayoría de ellos ya estaban disponibles en 1.x),no obstante, se agregaron algunos puntos finales, se eliminaron algunos y se reestructuraron algunos:
+Algunos endpoints disponibles ( la mayoría de ellos ya estaban disponibles en 1.x),no obstante, se agregaron algunos endpoints, se eliminaron algunos y se reestructuraron algunos:
 
 * **/auditevents**: enumera los eventos relacionados con la auditoría de seguridad, como el inicio / cierre de sesión del usuario. Además, podemos filtrar por principal o tipo entre otros campos
 * **/beans**: devuelve todos los beans disponibles en nuestra BeanFactory . A diferencia de / auditevents , no admite el filtrado
@@ -114,7 +114,7 @@ public class FeaturesEndpoint {
 ```
 Para obtener el endpoint, necesitamos un **bean**. En nuestro ejemplo, estamos usando **@Component** para esto. Además, necesitamos decorar este bean con **@Endpoint**.
 
-La ruta de nuestro punto final está determinada por el parámetro id de **@Endpoint**, en nuestro caso, enrutará las solicitudes a **/actuator/features**.
+La ruta de nuestro endpoint está determinada por el parámetro id de **@Endpoint**, en nuestro caso, enrutará las solicitudes a **/actuator/features**.
 
 Una vez listo, podemos comenzar a definir operaciones usando:
 
@@ -140,18 +140,18 @@ Una forma rápida de verificar esto sería verificar los registros:
   methods=[DELETE]}"[...]
 ```
 
-En los registros anteriores, podemos ver cómo WebFlux está exponiendo nuestro nuevo punto final. ¿Cambiaríamos a MVC? Simplemente delegará en esa tecnología sin tener que cambiar ningún código.
+En los registros anteriores, podemos ver cómo WebFlux está exponiendo nuestro nuevo endpoint. ¿Cambiaríamos a MVC? Simplemente delegará en esa tecnología sin tener que cambiar ningún código.
 
 Además, tenemos algunas consideraciones importantes a tener en cuenta con este nuevo enfoque:
 
 * No hay dependencias con MVC
-* Todos los metadatos presentes como métodos anteriores ( sensibles, habilitados ...) ya no existen. Sin embargo, podemos habilitar o deshabilitar el punto final usando @Endpoint (id = "features", enableByDefault = false)
+* Todos los metadatos presentes como métodos anteriores ( sensibles, habilitados ...) ya no existen. Sin embargo, podemos habilitar o deshabilitar el endpoint usando @Endpoint (id = "features", enableByDefault = false)
 * A diferencia de 1.x, ya no es necesario extender una interfaz determinada
 * A diferencia del antiguo modelo de lectura/escritura, ahora podemos definir operaciones DELETE usando @DeleteOperation
 
-## Extensión de puntos finales existentes
+## Extensión de endpoints existentes
 
-Imaginemos que queremos asegurarnos de que la instancia de producción de nuestra aplicación nunca sea una versión SNAPSHOT. Decidimos hacer esto cambiando el código de estado HTTP del endpoint del Actuador que devuelve esta información, es decir, /info. Si nuestra aplicación resultó ser una SNAPSHOT, obtendríamos un código de estado HTTP diferente.
+Imaginemos que queremos asegurarnos de que la instancia de producción de nuestra aplicación nunca sea una versión SNAPSHOT. Decidimos hacer esto cambiando el código de estado HTTP del endpoint del Actuator que devuelve esta información, es decir, /info. Si nuestra aplicación resultó ser una SNAPSHOT, obtendríamos un código de estado HTTP diferente.
 
 Podemos extender fácilmente el comportamiento de un endpoint predefinido utilizando las anotaciones **@EndpointExtension**, o sus especializaciones más concretas **@EndpointWebExtension** o **@EndpointJmxExtension**:
 
@@ -183,7 +183,7 @@ public class InfoWebEndpointExtension {
 
 Para acceder a los endpoints del actuator utilizando HTTP, debemos habilitarlos y exponerlos. Por defecto, todos los endpoints excepto **/shutdown** están habilitados. Solo los endpoints **/health** e **/info** están expuestos de forma predeterminada.
 
-Necesitamos agregar la siguiente configuración para exponer todos los puntos finales:
+Necesitamos agregar la siguiente configuración para exponer todos los endpoints:
 ```
 management.endpoints.web.exposure.include=*
 ```

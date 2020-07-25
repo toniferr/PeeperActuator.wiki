@@ -12,8 +12,10 @@ Podemos encontrar la lista completa de endpoints existentes en los documentos of
 
 ## Configuración de endpoints
 
-Podemos personalizar cada endpoint con propiedades usando el siguiente formato: endpoint.[Nombre del endpoint].[Propiedad para personalizar]
-
+Podemos personalizar cada endpoint con propiedades usando el siguiente formato: 
+```
+endpoint.[Nombre del endpoint].[Propiedad para personalizar]
+```
 Hay tres propiedades disponibles:
 
 * **id**: mediante el cual se accederá a este endpoint a través de HTTP

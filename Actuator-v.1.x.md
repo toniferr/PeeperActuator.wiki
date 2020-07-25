@@ -1,0 +1,3 @@
+En la version 1.x, Actuator sigue un modelo de lectura/escritura, lo que significa que podemos leerlo o escribirle. Por ejemplo, podemos recuperar métricas o el estado de nuestra aplicación. Alternativamente, podríamos finalizar con gracia nuestra aplicación o cambiar nuestra configuración de registro.
+
+Para que funcione, Actuator requiere Spring MVC para exponer sus puntos finales a través de HTTP. Ninguna otra tecnología es compatible.

@@ -21,16 +21,13 @@ public SecurityWebFilterChain securityWebFilterChain(
 }
 ```
 
-Podemos encontrar más detalles sobre los nuevos documentos oficiales de Actuator.
-Además, de forma predeterminada, todos los puntos finales del Actuator ahora se colocan bajo la ruta **/actuador**.
+Todos los puntos finales del Actuator ahora se colocan bajo la ruta **/actuador**.
 Igual que en la versión anterior, podemos ajustar esta ruta, utilizando la nueva propiedad 
 ```
-management.endpoints.web.base-path
+management.endpoints.web.base-path=
 ```
 
-Echemos un vistazo a algunos puntos finales disponibles, la mayoría de ellos ya estaban disponibles en 1.x.
-
-No obstante, se agregaron algunos puntos finales, se eliminaron algunos y se reestructuraron algunos:
+Algunos puntos finales disponibles ( la mayoría de ellos ya estaban disponibles en 1.x),no obstante, se agregaron algunos puntos finales, se eliminaron algunos y se reestructuraron algunos:
 
 * **/auditevents**: enumera los eventos relacionados con la auditoría de seguridad, como el inicio / cierre de sesión del usuario. Además, podemos filtrar por principal o tipo entre otros campos
 * **/beans**: devuelve todos los beans disponibles en nuestra BeanFactory . A diferencia de / auditevents , no admite el filtrado

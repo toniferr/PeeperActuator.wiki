@@ -148,3 +148,54 @@ Además, tenemos algunas consideraciones importantes a tener en cuenta con este 
 * Todos los metadatos presentes como métodos anteriores ( sensibles, habilitados ...) ya no existen. Sin embargo, podemos habilitar o deshabilitar el punto final usando @Endpoint (id = "features", enableByDefault = false)
 * A diferencia de 1.x, ya no es necesario extender una interfaz determinada
 * A diferencia del antiguo modelo de lectura/escritura, ahora podemos definir operaciones DELETE usando @DeleteOperation
+
+## Extensión de puntos finales existentes
+
+Imaginemos que queremos asegurarnos de que la instancia de producción de nuestra aplicación nunca sea una versión SNAPSHOT. Decidimos hacer esto cambiando el código de estado HTTP del endpoint del Actuador que devuelve esta información, es decir, /info. Si nuestra aplicación resultó ser una SNAPSHOT, obtendríamos un código de estado HTTP diferente.
+
+Podemos extender fácilmente el comportamiento de un endpoint predefinido utilizando las anotaciones **@EndpointExtension**, o sus especializaciones más concretas **@EndpointWebExtension** o **@EndpointJmxExtension**:
+
+```
+@Component
+@EndpointWebExtension(endpoint = InfoEndpoint.class)
+public class InfoWebEndpointExtension {
+ 
+    private InfoEndpoint delegate;
+ 
+    // standard constructor
+ 
+    @ReadOperation
+    public WebEndpointResponse<Map> info() {
+        Map<String, Object> info = this.delegate.info();
+        Integer status = getStatus(info);
+        return new WebEndpointResponse<>(info, status);
+    }
+ 
+    private Integer getStatus(Map<String, Object> info) {
+        // return 5xx if this is a snapshot
+        return 200;
+    }
+}
+
+```
+
+## Habilitar todos los endpoints
+
+Para acceder a los endpoints del actuator utilizando HTTP, debemos habilitarlos y exponerlos. Por defecto, todos los endpoints excepto **/shutdown** están habilitados. Solo los endpoints **/health** e **/info** están expuestos de forma predeterminada.
+
+Necesitamos agregar la siguiente configuración para exponer todos los puntos finales:
+```
+management.endpoints.web.exposure.include=*
+```
+
+Para habilitar explícitamente un endpoint específico (por ejemplo /shutdown), utilizamos:
+```
+management.endpoint.shutdown.enabled=true
+```
+
+Para exponer todos los endpoints habilitados excepto uno (por ejemplo /loggers), utilizamos:
+
+```
+management.endpoints.web.exposure.include=*
+management.endpoints.web.exposure.exclude=loggers
+```

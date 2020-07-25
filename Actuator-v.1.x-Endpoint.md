@@ -109,3 +109,5 @@ Y la salida de muestra:
     }
 }
 ```
+
+## Endpoint /metrics

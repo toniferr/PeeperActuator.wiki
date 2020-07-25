@@ -22,4 +22,8 @@ Una característica útil de los Health points es que podemos agregarlos como pa
 
 Las comprobaciones de estado compuestas están presentes en 1.x a través de **CompositeHealthIndicator**. Además, en 2.x podríamos usar **CompositeReactiveHealthIndicator** para su contraparte reactiva.
 
-A diferencia de Spring Boot 1.x, los endpoints.<id>.sensitive han sido eliminados. Para ocultar el informe health completo, podemos aprovechar la nueva gestión.endpoint.health.show-details. Este flag es falso por defecto.
+A diferencia de Spring Boot 1.x, los endpoints.\<id\>.sensitive han sido eliminados. Para ocultar el informe health completo, podemos aprovechar la nueva 
+```
+management.endpoint.health.show-details
+``` 
+ Este flag es falso por defecto.
